@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --emerald: #059669;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-plus-jakarta);
+  --font-urdu: var(--font-noto-arabic);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-plus-jakarta), sans-serif;
+}
+
+body[data-language="ur"] {
+  font-family: var(--font-noto-arabic), sans-serif;
+}
+
+body[data-language="ur"] button,
+body[data-language="ur"] input,
+body[data-language="ur"] select,
+body[data-language="ur"] textarea {
+  font-family: var(--font-noto-arabic), sans-serif;
+}
+
+.leaflet-container {
+  z-index: 0;
+  font-family: var(--font-plus-jakarta), sans-serif;
+}
+
+body[data-language="ur"] .leaflet-container {
+  font-family: var(--font-noto-arabic), sans-serif;
+}
+
+.field-control {
+  display: block;
+  min-height: 2.875rem;
+  width: 100%;
+  margin-top: 0.5rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.75rem;
+  background: #fff;
+  padding: 0.625rem 0.875rem;
+  color: #0f172a;
+  outline: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.field-control:focus {
+  border-color: #059669;
+  box-shadow: 0 0 0 3px rgb(5 150 105 / 12%);
+}
+
+.nt-map-pin {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  align-items: center;
+  justify-items: center;
+  border: 3px solid #fff;
+  border-radius: 50% 50% 50% 8px;
+  background: var(--pin-color);
+  color: #fff;
+  box-shadow: 0 3px 12px rgb(15 23 42 / 28%);
+  font-size: 15px;
+  transform: rotate(-45deg);
+}
+
+.nt-map-pin i {
+  display: block;
+  font-style: normal;
+  transform: rotate(45deg);
+}
